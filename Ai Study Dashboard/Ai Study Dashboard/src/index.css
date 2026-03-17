@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  
+  /* Default Dark (Slate) */
+  --color-indigo-600: #4F46E5;
+  --color-green-500: #22C55E;
+  --color-amber-500: #F59E0B;
+  --color-slate-900: #0F172A;
+  --color-slate-800: #1E293B;
+  --color-slate-700: #334155;
+}
+
+[data-theme='light'] {
+  --color-slate-900: #F8FAFC;
+  --color-slate-800: #FFFFFF;
+  --color-slate-700: #E2E8F0;
+  --color-white: #0F172A;
+  --color-slate-400: #64748B;
+}
+
+[data-theme='purple'] {
+  --color-indigo-600: #9333EA;
+  --color-slate-900: #2E1065;
+  --color-slate-800: #4C1D95;
+}
+
+[data-theme='blue'] {
+  --color-indigo-600: #2563EB;
+  --color-slate-900: #1E3A8A;
+  --color-slate-800: #1E40AF;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-900 text-white font-sans antialiased;
+  }
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl;
+}
+
+.sidebar-item-active {
+  @apply bg-indigo-600 text-white;
+}
+
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-400 hover:bg-white/5 hover:text-white;
+}
